@@ -1,0 +1,62 @@
+**Application for a Leave of Absence due to Illness**
+
+[Your Name]
+[Your Address]
+[City, State, ZIP]
+[Date]
+
+[Manager's Name]
+[Company Name]
+[Company Address]
+[City, State, ZIP]
+
+Dear [Manager's Name],
+
+Subject: Request for Leave of Absence due to Illness
+
+I am writing to inform you that I will be unable to come to work for the next [number] days due to illness. I have been experiencing [symptoms of illness] and my doctor has advised me to take a break from work to recover.
+
+I apologize for any inconvenience this may cause and will make sure to catch up on any missed work as soon as I am feeling better. I will be available by email and phone if anything urgent comes up while I am out.
+
+The dates of my leave are from [start date] to [end date]. I will return to work on [return date] and will be ready to resume my duties as usual.
+
+If there is anything specific that I can do to ensure a smooth transition while I am out, please let me know. I appreciate your understanding and support during this time.
+
+Thank you for your consideration.
+
+Sincerely,
+
+Rishu
+
+**Application Code (for a simple leave application)**
+
+```python
+class LeaveApplication:
+    def __init__(self, name, start_date, end_date, reason):
+        self.name = name
+        self.start_date = start_date
+        self.end_date = end_date
+        self.reason = reason
+
+    def send_application(self):
+        print(f"Leave Application from {self.name} for {self.start_date} to {self.end_date} due to {self.reason}")
+
+
+leave_app = LeaveApplication("Rishu", "2024-02-20", "2024-02-22", "Illness")
+leave_app.send_application()
+```
+
+**Application Essay (explaining the reasons for a sick leave)**
+
+As I sit here, trying to muster up the energy to write this essay, I am reminded of the countless times I have pushed myself to the limit, only to be met with an unexpected setback. This time, it's no different. I am writing to request a leave of absence from work due to illness.
+
+It started with a nagging cough, which soon escalated into a full-blown cold. I tried to power through, thinking that a little rest would do the trick. But as the days went by, my symptoms only worsened. My body ached, my mind was foggy, and my energy levels were at an all-time low.
+
+Despite my best efforts to manage my symptoms, I knew that I needed to take a step back and focus on my health. That's why I am requesting a leave of absence from work for the next [number] days. I will use this time to rest, recuperate, and get back to my normal self.
+
+I know that this may cause some inconvenience, but I assure you that I will make up for the lost time as soon as I am back on my feet. I will be available by email and phone if anything urgent comes up while I am out, and I will make sure to catch up on any missed work as soon as possible.
+
+Thank you for your understanding and support during this time. I look forward to returning to work refreshed and revitalized.
+
+Sincerely,
+Rishu

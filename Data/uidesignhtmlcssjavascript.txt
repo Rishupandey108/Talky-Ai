@@ -1,0 +1,185 @@
+**Duniya UI Design**
+
+**HTML Code:**
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duniya UI Design</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Duniya</h1>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="hero">
+            <h2>Welcome to Duniya</h2>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet nulla auctor, vestibulum magna sed, convallis ex.</p>
+            <button>Learn More</button>
+        </section>
+        <section class="features">
+            <h2>Features</h2>
+            <ul>
+                <li>
+                    <h3>Sundarta</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet nulla auctor, vestibulum magna sed, convallis ex.</p>
+                </li>
+                <li>
+                    <h3>Shanti</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet nulla auctor, vestibulum magna sed, convallis ex.</p>
+                </li>
+                <li>
+                    <h3>Vastavikata</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet nulla auctor, vestibulum magna sed, convallis ex.</p>
+                </li>
+            </ul>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2023 Duniya</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
+```
+
+**CSS Code (style.css):**
+```css
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background-color: #333;
+    color: #fff;
+    padding: 1em;
+    text-align: center;
+}
+
+header nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+header nav ul li {
+    display: inline-block;
+    margin-right: 20px;
+}
+
+header nav ul li a {
+    color: #fff;
+    text-decoration: none;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2em;
+}
+
+.hero {
+    background-image: linear-gradient(to bottom, #f7d2c4, #ffd7be);
+    padding: 2em;
+    text-align: center;
+}
+
+.hero h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+button {
+    background-color: #333;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #555;
+}
+
+.features {
+    background-color: #f7d2c4;
+    padding: 2em;
+}
+
+.features h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.features ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.features li {
+    margin-bottom: 20px;
+}
+
+.features li h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.features li p {
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+footer {
+    background-color: #333;
+    color: #fff;
+    padding: 1em;
+    text-align: center;
+    clear: both;
+}
+```
+
+**JavaScript Code (script.js):**
+```javascript
+// Get all elements with class "feature"
+const features = document.querySelectorAll('.feature');
+
+// Add event listener to each feature
+features.forEach((feature) => {
+    feature.addEventListener('click', () => {
+        // Get the text content of the feature
+        const text = feature.textContent;
+
+        // Display the text content in an alert box
+        alert(text);
+    });
+});
+```
+
+This code creates a simple UI design for the Duniya website using HTML, CSS, and JavaScript. The HTML code defines the structure of the website, the CSS code styles the website, and the JavaScript code adds interactivity to the website.
+
+The UI design includes a header with a navigation menu, a hero section with a background image and a call-to-action button, a features section with a list of features, and a footer with copyright information.
+
+The JavaScript code adds an event listener to each feature element, which displays an alert box with the text content of the feature when clicked.
+
+Note: This is a basic example and you may want to customize the code to fit your specific needs.

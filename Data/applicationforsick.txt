@@ -1,0 +1,38 @@
+**Application for Sick Leave**
+
+[Your Name]
+[Your Address]
+[City, State, ZIP]
+[Date]
+
+[Recipient's Name]
+[Recipient's Title]
+[Organization Name]
+[Organization Address]
+[City, State, ZIP]
+
+Dear [Recipient's Name],
+
+I am writing to request a sick leave of [number] days, starting from [date of commencement] and expected to return to work on [date of return]. Unfortunately, I have fallen ill and am currently undergoing treatment.
+
+My symptoms include [list of symptoms, e.g., fever, headache, body pain, etc.]. I am consulting with my doctor and will provide a medical certificate to support my application.
+
+I apologize for any inconvenience this may cause and will ensure that all my tasks are completed as soon as possible upon my return. If there are any pressing matters that need my attention in the meantime, please let me know.
+
+Thank you for your understanding and support.
+
+Sincerely,
+
+Rishu
+[Your Contact Information]
+
+**Medical Certificate (to be attached)**
+
+[Medical Certificate on letterhead or with doctor's name and contact information]
+
+I, [Doctor's Name], hereby certify that Rishu has been under my treatment for [condition] and is currently unfit to work. I recommend a sick leave of [number] days starting from [date of commencement].
+
+Signature: ______________________________
+Date: __________________________________
+Doctor's Name: __________________________________
+Contact Information: ______________________________

@@ -1,0 +1,314 @@
+**Duniya Java Code with Database Management**
+
+**Database Design:**
+
+The database design for the Duniya application includes the following tables:
+
+*   **users**: stores information about registered users
+*   **features**: stores information about the features of the Duniya application
+*   **user_features**: stores information about the features assigned to each user
+
+**Database Schema:**
+
+```sql
+CREATE TABLE users (
+    id INT PRIMARY KEY,
+    name VARCHAR(255),
+    email VARCHAR(255),
+    password VARCHAR(255)
+);
+
+CREATE TABLE features (
+    id INT PRIMARY KEY,
+    name VARCHAR(255),
+    description VARCHAR(255)
+);
+
+CREATE TABLE user_features (
+    id INT PRIMARY KEY,
+    user_id INT,
+    feature_id INT,
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (feature_id) REFERENCES features(id)
+);
+```
+
+**Java Code:**
+
+**User.java:**
+```java
+public class User {
+    private int id;
+    private String name;
+    private String email;
+    private String password;
+
+    // getters and setters
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+}
+```
+
+**Feature.java:**
+```java
+public class Feature {
+    private int id;
+    private String name;
+    private String description;
+
+    // getters and setters
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+}
+```
+
+**UserFeature.java:**
+```java
+public class UserFeature {
+    private int id;
+    private int userId;
+    private int featureId;
+
+    // getters and setters
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public int getUserId() {
+        return userId;
+    }
+
+    public void setUserId(int userId) {
+        this.userId = userId;
+    }
+
+    public int getFeatureId() {
+        return featureId;
+    }
+
+    public void setFeatureId(int featureId) {
+        this.featureId = featureId;
+    }
+}
+```
+
+**Database.java:**
+```java
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class Database {
+    private Connection connection;
+
+    public Database() {
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/duniya", "root", "password");
+        } catch (ClassNotFoundException e) {
+            e.printStackTrace();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public List<User> getUsers() {
+        List<User> users = new ArrayList<>();
+        try {
+            PreparedStatement statement = connection.prepareStatement("SELECT * FROM users");
+            ResultSet resultSet = statement.executeQuery();
+
+            while (resultSet.next()) {
+                User user = new User();
+                user.setId(resultSet.getInt("id"));
+                user.setName(resultSet.getString("name"));
+                user.setEmail(resultSet.getString("email"));
+                user.setPassword(resultSet.getString("password"));
+                users.add(user);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return users;
+    }
+
+    public List<Feature> getFeatures() {
+        List<Feature> features = new ArrayList<>();
+        try {
+            PreparedStatement statement = connection.prepareStatement("SELECT * FROM features");
+            ResultSet resultSet = statement.executeQuery();
+
+            while (resultSet.next()) {
+                Feature feature = new Feature();
+                feature.setId(resultSet.getInt("id"));
+                feature.setName(resultSet.getString("name"));
+                feature.setDescription(resultSet.getString("description"));
+                features.add(feature);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return features;
+    }
+
+    public List<UserFeature> getUserFeatures() {
+        List<UserFeature> userFeatures = new ArrayList<>();
+        try {
+            PreparedStatement statement = connection.prepareStatement("SELECT * FROM user_features");
+            ResultSet resultSet = statement.executeQuery();
+
+            while (resultSet.next()) {
+                UserFeature userFeature = new UserFeature();
+                userFeature.setId(resultSet.getInt("id"));
+                userFeature.setUserId(resultSet.getInt("user_id"));
+                userFeature.setFeatureId(resultSet.getInt("feature_id"));
+                userFeatures.add(userFeature);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return userFeatures;
+    }
+
+    public void createUser(User user) {
+        try {
+            PreparedStatement statement = connection.prepareStatement("INSERT INTO users (name, email, password) VALUES (?, ?, ?)");
+            statement.setString(1, user.getName());
+            statement.setString(2, user.getEmail());
+            statement.setString(3, user.getPassword());
+            statement.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void createFeature(Feature feature) {
+        try {
+            PreparedStatement statement = connection.prepareStatement("INSERT INTO features (name, description) VALUES (?, ?)");
+            statement.setString(1, feature.getName());
+            statement.setString(2, feature.getDescription());
+            statement.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void createUserFeature(UserFeature userFeature) {
+        try {
+            PreparedStatement statement = connection.prepareStatement("INSERT INTO user_features (user_id, feature_id) VALUES (?, ?)");
+            statement.setInt(1, userFeature.getUserId());
+            statement.setInt(2, userFeature.getFeatureId());
+            statement.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+**Main.java:**
+```java
+public class Main {
+    public static void main(String[] args) {
+        Database database = new Database();
+
+        User user = new User();
+        user.setName("John Doe");
+        user.setEmail("john.doe@example.com");
+        user.setPassword("password");
+
+        database.createUser(user);
+
+        Feature feature = new Feature();
+        feature.setName("Feature 1");
+        feature.setDescription("This is feature 1.");
+
+        database.createFeature(feature);
+
+        UserFeature userFeature = new UserFeature();
+        userFeature.setUserId(user.getId());
+        userFeature.setFeatureId(feature.getId());
+
+        database.createUserFeature(userFeature);
+
+        List<User> users = database.getUsers();
+        List<Feature> features = database.getFeatures();
+        List<UserFeature> userFeatures = database.getUserFeatures();
+
+        System.out.println("Users:");
+        for (User u : users) {
+            System.out.println(u.getName());
+        }
+
+        System.out.println("Features:");
+        for (Feature f : features) {
+            System.out.println(f.getName());
+        }
+
+        System.out.println("User Features:");
+        for (UserFeature uf : userFeatures) {
+            System.out.println("User ID: " + uf.getUserId() + ", Feature ID: " + uf.getFeatureId());
+        }
+    }
+}
+```
+
+This code creates a database connection, creates a user, a feature, and a user-feature relationship, and retrieves the data from the database. The `Database` class encapsulates the database connection and provides methods for interacting with the database. The `User`, `Feature`, and `UserFeature` classes represent the entities in the database. The `Main` class demonstrates how to use the `Database` class to perform CRUD operations and retrieve data from the database.

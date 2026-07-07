@@ -1,0 +1,26 @@
+# Environment variables (API keys — never commit this)
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Generated / temp files
+Data/ChatLog.json
+Data/speech.mp3
+Data/*.mp3
+Frontend/Files/
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
